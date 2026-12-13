@@ -95,7 +95,7 @@ Frontend-ийн эрхийн шалгалт бодит аюулгүй байдл
 
 `npm run build` → `dist/` хавтсыг static hosting-д байрлуулна. SPA тул бүх хаягийг `index.html` рүү чиглүүлнэ (`vercel.json`, `public/_redirects` бэлэн). Mock API service worker ашигладаг тул HTTPS эсвэл localhost шаардлагатай.
 
-## Хязгаарлалт, дараагийн сайжруулалт
+Figma холбоос: https://www.figma.com/design/tPJluicjKfvaawCG2MkHog
 
 - Нууц үг, token бүгд туршилтынх.
 - Хэрэглэгч нэмэх, засах боломжгүй (зөвхөн жагсаалт).
