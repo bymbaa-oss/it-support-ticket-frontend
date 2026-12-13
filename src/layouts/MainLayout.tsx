@@ -10,6 +10,7 @@ import { useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/app/store/authStore'
 import { ROLE_LABEL } from '@/constants'
+import { BrandMark } from '@/components/BrandMark'
 import { useCurrentUser } from '@/hooks/useCurrentUser'
 import type { Role } from '@/types'
 
@@ -35,6 +36,7 @@ export function MainLayout() {
   const menu = (
     <Menu
       mode="inline"
+      theme="dark"
       items={items}
       selectedKeys={[`/${pathname.split('/')[1]}`]}
       onClick={() => setOpen(false)}
@@ -45,10 +47,13 @@ export function MainLayout() {
   return (
     <Layout style={{ minHeight: '100vh' }}>
       {!isMobile && (
-        <Layout.Sider theme="light" width={230}>
-          <Typography.Title level={4} style={{ padding: '0 24px' }}>
-            IT Support
-          </Typography.Title>
+        <Layout.Sider theme="dark" width={220} className="app-sider">
+          <Flex align="center" gap={10} style={{ padding: '22px 23px 20px' }}>
+            <BrandMark size={34} />
+            <Typography.Text strong style={{ fontSize: 19, color: '#f5f5ff' }}>
+              IT Support
+            </Typography.Text>
+          </Flex>
           {menu}
         </Layout.Sider>
       )}
@@ -62,7 +67,7 @@ export function MainLayout() {
         {menu}
       </Drawer>
       <Layout>
-        <Layout.Header style={{ background: '#fff', padding: '0 16px' }}>
+        <Layout.Header className="app-header" style={{ padding: '0 20px' }}>
           <Flex justify="space-between" align="center" gap={8} style={{ height: '100%' }}>
             {isMobile ? (
               <Button icon={<MenuOutlined />} aria-label="Цэс" onClick={() => setOpen(true)} />
@@ -70,7 +75,10 @@ export function MainLayout() {
               <span />
             )}
             <Flex align="center" gap={12}>
-              <Typography.Text ellipsis>
+              <span className="app-avatar" aria-hidden>
+                {user.name.charAt(0)}
+              </span>
+              <Typography.Text ellipsis type="secondary">
                 {user.name} · {ROLE_LABEL[user.role]}
               </Typography.Text>
               <Button icon={<LogoutOutlined />} onClick={logout} aria-label="Гарах">
